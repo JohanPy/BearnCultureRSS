@@ -8,6 +8,7 @@ Les flux sont générés deux fois par jour via **GitHub Actions** et publiés g
 
 | Site | Slug | Statut |
 | --- | --- | --- |
+| [Concerts à Pau et alentours (Béarn & Bigorre)](https://www.zenith-pau.com/project_category/concerts/) | `concerts-pau` | Actif (`feeds/concerts-pau.rss.xml`, `feeds/concerts-pau.atom.xml`) — agrégateur sans clé API : Zénith de Pau, Ampli / La Route du Son (Billère), Espace James Chambaud (Lons), La Gespe (Tarbes / Le Pari / Lourdes) et billetteries OpenAgenda (Fnac Spectacles & Seeticket, rayon 40 km : Le Foirail, Palais Beaumont, Parc des Expositions, Semeac…). |
 | [Espace James Chambaud — Saison culturelle](https://www.espace-chambaud.fr/saison-culturelle/) | `espace-chambaud` | Actif (`feeds/espace-chambaud.rss.xml`, `feeds/espace-chambaud.atom.xml`) |
 | [Médiathèques Pau-Béarn-Pyrénées — Calendrier](https://mediatheques.agglo-pau.fr/agendas/calendrier) | — | **Bloqué** : protégé par un défi anti-bot Cloudflare (`HTTP 403`, `cf-mitigated: challenge`, page « Un instant, nous vérifions votre connexion \| C3RB »). Aucune tentative de contournement n'est mise en place. Piste alternative : contacter le réseau (`mediatheques@agglo-pau.fr`) pour demander un flux RSS/iCal/OpenData officiel. |
 

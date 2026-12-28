@@ -113,3 +113,22 @@ class HttpClient:
         if resp.encoding is None or resp.encoding.lower() == "iso-8859-1":
             resp.encoding = resp.apparent_encoding or "utf-8"
         return resp.text, resp.url
+
+    def get_json(
+        self, url: str, params: dict[str, object] | None = None
+    ) -> tuple[object, str]:
+        """Fetch a JSON endpoint and return (parsed_json, final_url)."""
+        self._respect_delay(url)
+        resp = self.session.get(
+            url,
+            params=params,
+            headers={"Accept": "application/json, */*;q=0.8"},
+            timeout=self.timeout,
+        )
+
+        reason = _detect_antibot_reason(resp)
+        if reason is not None:
+            raise AntiBotBlockedError(resp.url or url, resp.status_code, reason)
+
+        resp.raise_for_status()
+        return resp.json(), resp.url
